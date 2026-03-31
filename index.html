@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Production Management System</title>
+<Style>
+/* ====== Global ====== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 15px;
+  background: #f0f2f5;
+  font-size: 16px; /* slightly larger base font */
+}
+
+h2 {
+  margin-bottom: 18px;
+  font-size: 24px; /* larger header */
+}
+
+/* ====== Buttons ====== */
+.nav-buttons {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  background: #2c313c;
+  color: #fff;
+  padding: 12px 20px; /* slightly bigger buttons */
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px; /* larger text */
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #444b59;
+}
+
+.btn-save {
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 14px; /* increased padding */
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  flex: 1;
+  text-align: left;
+}
+
+.btn-cancel {
+  background: #e24141;
+  color: #fff;
+  border: none;
+  padding: 14px; /* increased padding */
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  flex: 1;
+  text-align: right;
+}
+
+/* ====== Form Card ====== */
+.form-card {
+  display: block;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18); /* slightly deeper shadow */
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+.form-header {
+  background: #8b2131;
+  color: #fff;
+  padding: 8px 12px; /* more padding */
+  font-weight: bold;
+  font-size: 15px; /* larger header text */
+  border-radius: 3px 3px 0 0;
+  margin-bottom: 12px;
+}
+
+.form-body {
+  padding: 12px;
+  font-size: 15px; /* slightly larger body text */
+}
+
+/* ====== Grid Top Fields ====== */
+.auto-field {
+  background: #f8f9fa;
+  border-left: 0.5px solid #8b2131;
+  padding: 8px; /* increased padding */
+  margin-bottom: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 2fr));
+  gap: 18px 30px;
+}
+
+/* ====== Field Group ====== */
+.field-group {
+  display: flex;
+  flex-direction: row; /* label left, field right */
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.field-group label {
+  width: 35%; /* label width */
+  font-weight: 600;
+  text-align: left;
+  padding-right: 10px;
+  margin-bottom: 0;
+  font-size: 15px; /* larger label */
+}
+
+.field-group input,
+.field-group select {
+  width: 65%; /* field width */
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px; /* larger input text */
+}
+
+input[readonly],
+select:disabled {
+  background: #e9ecef;
+  color: #666;
+}
+
+/* ====== Buttons Container ====== */
+.form-body > div:last-child {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 700px) {
+  .auto-field {
+    grid-template-columns: 1fr !important;
+  }
+  .field-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .field-group label {
+    width: 100%;
+    text-align: left;
+    padding-right: 0;
+    margin-bottom: 5px;
+  }
+  .field-group input,
+  .field-group select {
+    width: 100%;
+  }
+}
+</Style>
+</head>
+<body>
+
+<h2>Production Entry Form</h2>
+
+<!-- GLOBAL MACHINE & OPERATOR -->
+ <!--</div><div class="form-card" style="display: block;">
+  <div class="form-header"><h3>Global Machine & Operator Setup</h3></div>
+  <div class="form-body">
+
+   <div class="field-group">
+      <label for="globalMachine">Machine No</label>
+      <select id="globalMachine" aria-label="Select Machine No">
+        <option value="">Select Machine</option>
+        <option>M-101</option>
+        
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label for="globalOperator">Operator ID</label>
+      <input type="text" id="globalOperator" placeholder="Enter Operator ID" aria-label="Operator ID" />
+    </div>
+
+    <button class="btn-save" onclick="lockGlobal()">Lock & Apply</button>
+    <button class="btn-cancel" onclick="resetGlobal()">Reset</button>
+
+  
+</div> </div> -->
+
+<div class="nav-buttons">
+  <button class="btn" onclick="openForm('production')">Production Entry Form - Cutting</button>
+  <button class="btn" onclick="openForm('wastage')">Wastage Entry Form</button>
+  <button class="btn" onclick="openForm('breakdown')">Breakdown Entry Form</button>
+   <button class="btn" onclick="openForm('Upload')">Pending order Upload</button>
+</div>
+
+<!-- ================= PRODUCTION ================= -->
+<div id="production" class="form-card" style="display: none;">
+  <div class="form-header">
+    <h3>Production Entry Form - Cutting</h3>
+  </div>
+
+  <div class="form-body">
+
+    <div class="auto-field">
+
+  <div class="field-group">
+  <label>Production Date</label>
+  <input type="text" id="productionDate" readonly/>
+</div>
+
+<div class="field-group">
+  <label>Shift</label>
+  <input type="text" id="shift" readonly/>
+</div>
+
+      <div class="field-group">
+        <label>Machine No</label>
+        <select id="machineNo">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Operator ID</label>
+        <input type="text" id="operatorId" placeholder="Enter Operator ID" />
+      </div>
+
+    </div>
+
+ <div class="field-group">
+  <label>PI No</label>
+  <select id="piNo">
+    <option value="">Select PI No</option>
+  </select>
+</div>
+
+<div class="field-group">
+  <label>Model with Version</label>
+  <select id="modelDropdown">
+    <option value="">Select Model</option>
+  </select>
+</div>
+
+
+<div class="field-group">
+  <label>Description</label>
+  <input type="text" id="description" placeholder="Auto update">
+</div>
+
+    <div class="field-group">
+      <label>Roll Width</label>
+      <input type="text" id="rollWidth" placeholder="Auto Update" readonly>
+    </div>
+
+    <div class="field-group">
+  <label>Thickness</label>
+  <input type="text" id="thickness" placeholder="Auto update">
+</div>
+
+    <div class="field-group">
+      <label>Machine Speed</label>
+      <input type="text" id="machineSpeed">
+    </div>
+
+    <div class="field-group">
+  <label>Material</label>
+  <input type="text" id="material" readonly placeholder="Auto update">
+</div>
+
+    <div class="field-group">
+      <label>Production Quantity</label>
+      <input type="number" id="productionQty">
+    </div>
+
+    <div class="field-group">
+      <label>Packet Quantity</label>
+      <input type="number" id="packetQty">
+    </div>
+
+    <div class="field-group">
+      <label>Meter</label>
+      <input type="text" id="meter" readonly>
+    </div>
+
+    <div class="field-group">
+      <label>Roll Kgs</label>
+      <input type="text" id="rollKgs">
+    </div>
+
+    <div class="field-group">
+      <label>Roll ID</label>
+      <input type="text" id="rollId">
+    </div>
+
+    <div class="field-group">
+      <label>Roll Qty</label>
+      <input type="text" id="rollQty">
+    </div>
+
+    <button class="btn-save" id="saveProduction">Save Production</button>
+    <button class="btn-cancel" onclick="closeAll()">Cancel</button>
+
+  </div>
+</div>
+
+
+
+<script>
+/********************************************
+  CHANGE THIS TO YOUR WEB APP URL
+*********************************************/
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxOYaZMqZHKvbbWPq9K0B2-u_iJyxBOcL7x1xNlSSm47YGsXN8-3N9aMrrYz6SSAllL/exec"; // <-- Replace this
+
+// ==============================
+// LOAD MACHINE DROPDOWN
+// ==============================
+window.addEventListener("DOMContentLoaded", function () {
+
+  fetch(WEB_APP_URL)
+    .then(res => res.json())
+    .then(data => {
+
+      const machineSelect = document.getElementById("machineNo");
+      machineSelect.innerHTML = '<option value="">Select Machine</option>';
+
+      data.forEach(machine => {
+        const option = document.createElement("option");
+        option.value = machine.machineNo;
+        option.textContent = machine.machineNo + " - " + machine.machineName;
+        machineSelect.appendChild(option);
+      });
+
+    });
+
+});
+
+// ==============================
+// CLEAR FORM FUNCTION
+// ==============================
+function clearForm() {
+
+  // সব input clear, readonly বাদ
+  document.querySelectorAll("#production input").forEach(input => {
+    if (!input.hasAttribute("readonly")) {
+      input.value = "";
+    }
+  });
+
+  // dropdown reset
+  document.getElementById("machineNo").selectedIndex = 0;
+  document.getElementById("piNo").selectedIndex = 0;
+  document.getElementById("modelDropdown").selectedIndex = 0;
+}
+
+// ==============================
+// SAVE PRODUCTION
+// ==============================
+document.getElementById("saveProduction").addEventListener("click", function () {
+
+  // ===== Get Elements =====
+  const productionDate = document.getElementById("productionDate");
+  const shift = document.getElementById("shift");
+  const machineNo = document.getElementById("machineNo");
+  const operatorId = document.getElementById("operatorId");
+  const piNo = document.getElementById("piNo");
+  const modelDropdown = document.getElementById("modelDropdown");
+  const description = document.getElementById("description");
+  const rollWidth = document.getElementById("rollWidth");
+  const thickness = document.getElementById("thickness");
+  const machineSpeed = document.getElementById("machineSpeed");
+  const material = document.getElementById("material");
+  const productionQty = document.getElementById("productionQty");
+  const packetQty = document.getElementById("packetQty");
+  const meter = document.getElementById("meter");
+  const rollKgs = document.getElementById("rollKgs");
+  const rollId = document.getElementById("rollId");
+  const rollQty = document.getElementById("rollQty");
+
+  // ===== Basic Validation =====
+  if (!machineNo.value || !productionQty.value) {
+    alert("Machine and Production Qty Required!");
+    return;
+  }
+
+  // ===== Data Object =====
+  const data = {
+  productionDate: productionDate.value,
+  shift: shift.value,
+  machineNo: machineNo.value,
+  operatorId: operatorId.value,
+  piNo: piNo.value,
+  modelDropdown: modelDropdown.value,   // ⭐ FIXED
+  description: description.value,
+  rollWidth: rollWidth.value,
+  thickness: thickness.value,
+  machineSpeed: machineSpeed.value,
+  material: material.value,
+  productionQty: productionQty.value,
+  packetQty: packetQty.value,
+  meter: meter.value,
+  rollKgs: rollKgs.value,
+  rollId: rollId.value,
+  rollQty: rollQty.value
+
+  };
+
+  // ===== Save to Web App =====
+  fetch(WEB_APP_URL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(response => {
+
+    if (response.status === "duplicate") {
+      alert("❌ Same Record Already Entered!");
+      return;
+    }
+
+    alert("✅ Production Saved Successfully!");
+    clearForm();
+
+  })
+  .catch(err => {
+    alert("Error Saving Data!");
+    console.error(err);
+  });
+
+});
+</script>
+
+<!-- ================= WASTAGE =================-->
+<div id="wastage" class="form-card">
+  <div class="form-header"><h3>Wastage Entry Form</h3></div>
+  <div class="form-body">
+
+    <div class="auto-field">
+      <div class="field-group"><label>Production Date</label><input type="text" class="productionDate"/></div>
+      <div class="field-group"><label>Shift</label><input type="text" class="shift" readonly /></div>
+      <div class="field-group"><label>Machine No</label><select class="machineSelect" aria-label="Machine No for Wastage"></select></div>
+      <div class="field-group"><label>Operator ID</label><input type="text" class="operatorInput" placeholder="Enter Operator ID" /></div>
+    </div>
+
+    <div class="field-group"><label>Size Change</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Roll Change</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Waiting for job</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>No Operator</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Power Cut</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Machine Breakdown</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Air Problem</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Quality Checked</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Sample Production Time</label><input type="text" placeholder="Enter Time" /></div>
+
+    <button class="btn-save">Save Wastage</button>
+    <button class="btn-cancel" onclick="closeAll()">Cancel</button>
+  </div>
+</div>
+
+<!-- ================= BREAKDOWN ================= -->
+<div id="breakdown" class="form-card">
+  <div class="form-header"><h3>Breakdown Entry Form</h3></div>
+  <div class="form-body">
+
+    <div class="auto-field">
+      <div class="field-group"><label>Production Date</label><input type="text" class="productionDate" readonly /></div>
+      <div class="field-group"><label>Shift</label><input type="text" class="shift" readonly /></div>
+      <div class="field-group"><label>Machine No</label><select class="machineSelect" aria-label="Machine No for Breakdown"></select></div>
+      <div class="field-group"><label>Operator ID</label><input type="text" class="operatorInput" placeholder="Enter Operator ID" /></div>
+    </div>
+
+    <div class="field-group"><label>Setup damage</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Print damage</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Corner cut</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Cutting damage</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Extruder damage</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Bobin Cut</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Ultrasonic Problem</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Hook Damage</label><input type="text" placeholder="Enter Value" /></div>
+    <div class="field-group"><label>Sample Wastage</label><input type="text" placeholder="Enter Value" /></div>
+
+    <button class="btn-save">Save Breakdown</button>
+    <button class="btn-cancel" onclick="closeAll()">Cancel</button>
+  </div>
+</div>
+    <!---- ------------===============================================================================================-->
+     
+     
+     
+     
+    
+<script>
+  function openForm(id) {
+    document.getElementById('production').style.display = 'none';
+    document.getElementById('wastage').style.display = 'none';
+    document.getElementById('breakdown').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function closeAll() {
+    document.getElementById('production').style.display = 'none';
+    document.getElementById('wastage').style.display = 'none';
+    document.getElementById('breakdown').style.display = 'none';
+  }
+// ==============================
+// AUTO DATE + SHIFT (ONLY ON LOAD)
+// ==============================
+function setDateAndShift() {
+
+  const dateInput = document.getElementById("productionDate");
+  const shiftInput = document.getElementById("shift");
+
+  // যদি value আগে থেকেই থাকে, overwrite করবে না
+  if (dateInput.value === "") {
+    const now = new Date();
+    dateInput.value = now.toLocaleDateString("en-GB"); // DD/MM/YYYY format
+  }
+
+  if (shiftInput.value === "") {
+    const now = new Date();
+    const hour = now.getHours();
+    let shift = "";
+
+    if (hour >= 8 && hour < 20) shift = "Day";
+    else shift = "Night";
+
+    shiftInput.value = shift;
+  }
+}
+
+// Call only ON PAGE LOAD
+window.addEventListener("DOMContentLoaded", function () {
+  setDateAndShift();
+});
+
+// Run automatically
+setDateAndShift();
+
+  function lockGlobal() {
+    const machine = document.getElementById('globalMachine').value;
+    const operator = document.getElementById('globalOperator').value.trim();
+    if (machine === '' || operator === '') {
+      alert('Select Machine & Enter Operator ID');
+      return;
+    }
+
+    document.querySelectorAll('.machineSelect').forEach((el) => {
+      el.innerHTML = `<option>${machine}</option>`;
+      el.value = machine;
+      el.disabled = true;
+    });
+
+    document.querySelectorAll('.operatorInput').forEach((el) => {
+      el.value = operator;
+      el.readOnly = true;
+    });
+
+    document.getElementById('globalMachine').disabled = true;
+    document.getElementById('globalOperator').readOnly = true;
+  }
+
+  function resetGlobal() {
+    location.reload();
+  }
+</script>
+
+<div id="Upload" class="form-card" style="display:none;">
+  <div class="form-header"><h3>Pending Order Upload</h3></div>
+  <div class="form-body">
+
+    <input type="file" id="fileInput" accept=".xlsx,.xls">
+    <button onclick="removeFile()">Remove File</button>
+
+    <br><br>
+
+    <select id="piDropdown">
+      <option>Select PI No</option>
+    </select>
+
+    <h4>Models:</h4>
+    <ul id="modelList"></ul>
+
+  <!-- XLSX Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let excelData = [];
+
+// ================= PAGE LOAD AUTO RESTORE =================
+window.addEventListener("DOMContentLoaded", () => {
+  const savedData = localStorage.getItem("piData");
+  if (savedData) {
+    excelData = JSON.parse(savedData);
+    loadPI();
+  }
+});
+
+// ================= FILE UPLOAD =================
+document.getElementById("fileInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const data = new Uint8Array(evt.target.result);
+    const workbook = XLSX.read(data, { type: "array" });
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rawData = XLSX.utils.sheet_to_json(sheet, { range: 1 });
+
+    excelData = rawData.map(row => {
+      const piKey = Object.keys(row).find(k => k.toLowerCase().includes("pi"));
+      const modelKey = Object.keys(row).find(k => k.toLowerCase().includes("model"));
+      const descKey = Object.keys(row).find(k => k.toLowerCase().includes("description"));
+      const materialKey = Object.keys(row).find(k => k.toLowerCase().includes("material"));
+      const thicknessKey = Object.keys(row).find(k => k.toLowerCase().includes("thickness"));
+
+      return {
+        pi: piKey ? row[piKey] : "",
+        model: modelKey ? row[modelKey] : "",
+        description: descKey ? row[descKey] : "",
+        material: materialKey ? row[materialKey] : "",
+        thickness: thicknessKey ? row[thicknessKey] : ""
+      };
+    }).filter(r => r.pi && r.model);
+
+    // Save permanently in localStorage until manual remove
+    localStorage.setItem("piData", JSON.stringify(excelData));
+    loadPI();
+    alert("Data loaded and saved permanently! It will remain until you remove manually.");
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+// ================= LOAD PI =================
+function loadPI() {
+  const piDropdown = document.getElementById("piNo");
+  piDropdown.innerHTML = "<option value=''>Select PI No</option>";
+
+  const uniquePIs = [...new Set(excelData.map(r => r.pi))];
+  uniquePIs.forEach(pi => {
+    const option = document.createElement("option");
+    option.value = pi;
+    option.textContent = pi;
+    piDropdown.appendChild(option);
+  });
+
+  document.getElementById("modelDropdown").innerHTML = "<option value=''>Select Model</option>";
+  clearOutputs();
+}
+
+// ================= FILTER MODEL =================
+function filterModel() {
+  const selectedPI = document.getElementById("piNo").value;
+  const modelDropdown = document.getElementById("modelDropdown");
+  modelDropdown.innerHTML = "<option value=''>Select Model</option>";
+  clearOutputs();
+
+  if (!selectedPI) return;
+
+  const filteredModels = excelData.filter(r => r.pi === selectedPI);
+  const uniqueModels = [...new Set(filteredModels.map(r => r.model))];
+
+  uniqueModels.forEach(model => {
+    const option = document.createElement("option");
+    option.value = model;
+    option.textContent = model;
+    modelDropdown.appendChild(option);
+  });
+}
+
+// ================= FILL DETAILS =================
+function fillDetails() {
+  const selectedPI = document.getElementById("piNo").value;
+  const selectedModel = document.getElementById("modelDropdown").value;
+
+  if (!selectedPI || !selectedModel) {
+    clearOutputs();
+    return;
+  }
+
+  const record = excelData.find(r => r.pi === selectedPI && r.model === selectedModel);
+  if (record) {
+    document.getElementById("description").value = record.description || "";
+    document.getElementById("material").value = record.material || "";
+    document.getElementById("thickness").value = record.thickness || "";
+  } else {
+    clearOutputs();
+  }
+}
+
+// ================= UTILITY =================
+function clearOutputs() {
+  document.getElementById("description").value = "";
+  document.getElementById("material").value = "";
+  document.getElementById("thickness").value = "";
+}
+
+// ================= EVENT LISTENERS =================
+document.getElementById("piNo").addEventListener("change", filterModel);
+document.getElementById("modelDropdown").addEventListener("change", fillDetails);
+
+// ================= REMOVE FILE =================
+function removeFile() {
+  excelData = [];
+  localStorage.removeItem("piData");
+  document.getElementById("fileInput").value = "";
+  document.getElementById("piNo").innerHTML = "<option value=''>Select PI No</option>";
+  document.getElementById("modelDropdown").innerHTML = "<option value=''>Select Model</option>";
+  clearOutputs();
+  alert("All data removed!");
+}
+</script>
+
+  </div>
+</div>
+</body>
+</html>
